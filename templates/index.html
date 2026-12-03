@@ -1,0 +1,774 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Financial Savings Predictor{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Welcome Banner -->
+    <div class="alert alert-primary d-flex align-items-center" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-wallet2 me-3" viewBox="0 0 16 16">
+            <path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.432-1.499L12.136.326zM5.562 3H13V1.78a.5.5 0 0 0-.621-.484L5.562 3zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-13z"/>
+        </svg>
+        <div>
+            Welcome back, <strong>{{ current_user.username }}</strong>! Let's optimize your savings.
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">Savings Prediction System</h1>
+        <p class="lead text-muted">Get personalized savings recommendations based on your financial profile</p>
+    </div>
+
+    <!-- Input Form Card -->
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header bg-gradient-primary text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-calculator-fill me-2"></i>Enter Your Financial Information
+                </h5>
+                <span class="badge bg-light text-primary">Step 1 of 2</span>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <form id="predictionForm">
+                <div class="row">
+                    <!-- Basic Information -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 text-primary">
+                                    <i class="bi bi-person-circle me-2"></i>Basic Information
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Monthly Income <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Income" step="0.01" min="0" required placeholder="50000">
+                                        </div>
+                                        <small class="form-text text-muted">Your total monthly income</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Age <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" name="Age" min="18" max="100" required placeholder="30">
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Dependents <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" name="Dependents" min="0" max="10" required placeholder="2">
+                                        <small class="form-text text-muted">Number of family members depending on you</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Disposable Income <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Disposable_Income" step="0.01" min="0" required placeholder="15000">
+                                        </div>
+                                        <small class="form-text text-muted">Income after essential expenses</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fixed Expenses -->
+                    <div class="col-lg-6 mt-3 mt-lg-0">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 text-success">
+                                    <i class="bi bi-house-door-fill me-2"></i>Fixed Monthly Expenses
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Rent/Mortgage</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Rent" step="0.01" min="0" required placeholder="15000">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Loan Repayment</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Loan_Repayment" step="0.01" min="0" required placeholder="5000">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Insurance</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Insurance" step="0.01" min="0" required placeholder="3000">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-semibold">Utilities</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">₹</span>
+                                            <input type="number" class="form-control" name="Utilities" step="0.01" min="0" required placeholder="2000">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Variable Expenses -->
+                <div class="card border-warning mt-4">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0 text-warning">
+                            <i class="bi bi-cart-fill me-2"></i>Variable Monthly Expenses
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Groceries</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Groceries" step="0.01" min="0" required placeholder="8000">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Transport</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Transport" step="0.01" min="0" required placeholder="3000">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Eating Out</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Eating_Out" step="0.01" min="0" required placeholder="4000">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Entertainment</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Entertainment" step="0.01" min="0" required placeholder="2000">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Healthcare</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Healthcare" step="0.01" min="0" required placeholder="1500">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Education</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Education" step="0.01" min="0" required placeholder="5000">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold">Miscellaneous</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" name="Miscellaneous" step="0.01" min="0" required placeholder="2000">
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-outline-info btn-sm mt-4" onclick="calculateTotal()">
+                                        <i class="bi bi-calculator me-1"></i> Calculate Total
+                                    </button>
+                                    <small class="text-muted">Total: ₹<span id="totalExpenses">0</span></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3" id="submitBtn">
+                        <i class="bi bi-graph-up-arrow me-2"></i>Analyze & Predict Savings
+                    </button>
+                    <p class="text-muted mt-2">
+                        <small>Our AI model will analyze your finances and provide personalized savings recommendations</small>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card shadow-lg border-0 mb-4" id="resultCard" style="display: none;">
+        <div class="card-header bg-gradient-success text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-trophy-fill me-2"></i>Savings Prediction Results
+                </h5>
+                <span class="badge bg-light text-success">Step 2 of 2</span>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" style="display: none;">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Analyzing your financial data...</p>
+                </div>
+            </div>
+
+            <!-- Results Content -->
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <!-- Health Check Card -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="bi bi-shield-check me-2"></i>System Status
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p class="mb-0">Check if all prediction models are properly loaded and ready to use.</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button onclick="checkHealth()" class="btn btn-outline-info">
+                        <i class="bi bi-heart-pulse me-1"></i> Check System Health
+                    </button>
+                </div>
+            </div>
+            <div id="healthStatus" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- AI Finance Chat -->
+    <div class="card shadow-lg border-0 mt-4">
+        <div class="card-header bg-gradient-chat text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-chat-dots-fill me-2"></i>AI Finance Chat
+                </h5>
+                <span class="badge bg-light text-dark">Experimental</span>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-muted mb-3">
+                Ask for a quick finance tip, budget idea, or savings suggestion.
+            </p>
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-9">
+                    <label class="form-label fw-semibold">Your question</label>
+                    <input type="text" id="financeChatInput" class="form-control form-control-lg"
+                           placeholder="Example: Give me a quick tip to save more money this month">
+                </div>
+                <div class="col-lg-3 d-grid">
+                    <button type="button" class="btn btn-dark btn-lg" id="financeChatBtn" onclick="askFinanceChat()">
+                        <i class="bi bi-send-fill me-2"></i>Ask your Finance AI
+                    </button>
+                </div>
+            </div>
+            <div id="financeChatStatus" class="mt-3"></div>
+            <div id="financeChatResult" class="mt-3"></div>
+        </div>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card border-info h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-lightbulb-fill text-info display-6 mb-3"></i>
+                    <h5>Smart Saving Tip</h5>
+                    <p class="text-muted">Aim to save at least 20% of your disposable income each month for long-term financial security.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-warning h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-graph-up-arrow text-warning display-6 mb-3"></i>
+                    <h5>Track Expenses</h5>
+                    <p class="text-muted">Regularly monitoring your expenses helps identify areas where you can cut back and save more.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-success h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-cash-coin text-success display-6 mb-3"></i>
+                    <h5>Emergency Fund</h5>
+                    <p class="text-muted">Maintain 3-6 months of living expenses in an emergency fund for financial security.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+    
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    }
+
+    .bg-gradient-chat {
+        background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%) !important;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .input-group-text {
+        background-color: #f8f9fa;
+        font-weight: 500;
+    }
+    
+    .category-badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+    
+    .savings-meter {
+        height: 20px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        margin: 10px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .meter-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    .result-highlight {
+        background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        border-radius: 8px;
+    }
+</style>
+
+<script>
+    // Calculate total expenses
+    function calculateTotal() {
+        const expenseFields = ['Rent', 'Loan_Repayment', 'Insurance', 'Groceries', 'Transport', 
+                              'Eating_Out', 'Entertainment', 'Utilities', 'Healthcare', 
+                              'Education', 'Miscellaneous'];
+        
+        let total = 0;
+        expenseFields.forEach(field => {
+            const input = document.querySelector(`[name="${field}"]`);
+            if (input && input.value) {
+                total += parseFloat(input.value) || 0;
+            }
+        });
+        
+        document.getElementById('totalExpenses').textContent = total.toLocaleString('en-IN');
+        
+        // Update disposable income if income is entered
+        const incomeInput = document.querySelector('[name="Income"]');
+        if (incomeInput && incomeInput.value) {
+            const income = parseFloat(incomeInput.value);
+            const disposableIncome = income - total;
+            const disposableInput = document.querySelector('[name="Disposable_Income"]');
+            if (disposableInput && disposableIncome >= 0) {
+                disposableInput.value = disposableIncome.toFixed(2);
+            }
+        }
+    }
+
+    // Format currency in Indian Rupees
+    function formatCurrency(amount) {
+        return '₹' + amount.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Handle form submission
+    document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnText = submitBtn.innerHTML;
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Analyzing...';
+        submitBtn.disabled = true;
+        
+        // Show loading indicator
+        document.getElementById('loadingIndicator').style.display = 'block';
+        document.getElementById('resultsContent').innerHTML = '';
+        document.getElementById('resultCard').style.display = 'block';
+        
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Convert to numbers
+        Object.keys(data).forEach(key => {
+            data[key] = parseFloat(data[key]);
+        });
+        
+        try {
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            // Hide loading indicator
+            document.getElementById('loadingIndicator').style.display = 'none';
+            
+            if (response.ok) {
+                displayResults(result);
+            } else {
+                showError(result.error || 'Prediction failed');
+            }
+        } catch (error) {
+            document.getElementById('loadingIndicator').style.display = 'none';
+            showError('Network error: ' + error.message);
+        } finally {
+            // Restore button state
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    function displayResults(result) {
+        const resultsDiv = document.getElementById('resultsContent');
+        
+        // Calculate savings percentage meter width
+        const savingsPercentage = result.desired_savings_percentage;
+        const meterWidth = Math.min(savingsPercentage, 100);
+        
+        let html = `
+            <div class="result-highlight mb-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="text-center mb-3">
+                            <div class="display-4 fw-bold text-primary">${savingsPercentage}%</div>
+                            <p class="text-muted">Recommended Savings Rate</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="text-center mb-3">
+                            <div class="display-4 fw-bold text-success">${formatCurrency(result.suggested_savings_amount)}</div>
+                            <p class="text-muted">Monthly Savings Target</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Savings Progress Meter</span>
+                        <span>${savingsPercentage}% of disposable income</span>
+                    </div>
+                    <div class="savings-meter" style="width: ${meterWidth}%">
+                        <div class="meter-label">${savingsPercentage}%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h5 class="mb-3 text-success">
+                <i class="bi bi-pie-chart-fill me-2"></i>Potential Savings by Category
+            </h5>
+            
+            <div class="row">
+        `;
+        
+        // Sort categories by savings amount (descending)
+        const sortedCategories = Object.entries(result.potential_savings_by_category)
+            .sort(([, a], [, b]) => b - a);
+        
+        sortedCategories.forEach(([category, amount]) => {
+            const categoryName = category.replace('Potential_Savings_', '').replace(/_/g, ' ');
+            const icon = getCategoryIcon(categoryName);
+            const color = getCategoryColor(categoryName);
+            
+            html += `
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-${color}">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="text-${color}">
+                                        <i class="bi ${icon} me-2"></i>${categoryName}
+                                    </h6>
+                                    <div class="display-6 fw-bold mt-2">${formatCurrency(amount)}</div>
+                                </div>
+                                <span class="badge bg-${color} category-badge">Potential</span>
+                            </div>
+                            <p class="text-muted small mt-2">
+                                ${getCategoryTip(categoryName)}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `
+            </div>
+            
+            <div class="alert alert-info mt-4">
+                <h6><i class="bi bi-lightbulb-fill me-2"></i>Savings Tips:</h6>
+                <ul class="mb-0">
+                    <li>Start by focusing on categories with highest potential savings</li>
+                    <li>Consider automating your savings transfers each month</li>
+                    <li>Review and adjust your budget quarterly</li>
+                    <li>Track your progress using our monthly reports</li>
+                </ul>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-success me-2" onclick="printResults()">
+                    <i class="bi bi-printer me-1"></i> Print Report
+                </button>
+                <button class="btn btn-outline-primary" onclick="shareResults()">
+                    <i class="bi bi-share me-1"></i> Share Results
+                </button>
+            </div>
+        `;
+        
+        resultsDiv.innerHTML = html;
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function getCategoryIcon(categoryName) {
+        const icons = {
+            'Groceries': 'bi-cart',
+            'Transport': 'bi-bus-front',
+            'Eating Out': 'bi-cup-straw',
+            'Entertainment': 'bi-film',
+            'Utilities': 'bi-lightning',
+            'Healthcare': 'bi-heart-pulse',
+            'Education': 'bi-book',
+            'Miscellaneous': 'bi-three-dots'
+        };
+        return icons[categoryName] || 'bi-cash';
+    }
+    
+    function getCategoryColor(categoryName) {
+        const colors = {
+            'Groceries': 'success',
+            'Transport': 'warning',
+            'Eating Out': 'danger',
+            'Entertainment': 'info',
+            'Utilities': 'primary',
+            'Healthcare': 'danger',
+            'Education': 'info',
+            'Miscellaneous': 'secondary'
+        };
+        return colors[categoryName] || 'secondary';
+    }
+    
+    function getCategoryTip(categoryName) {
+        const tips = {
+            'Groceries': 'Plan meals weekly and buy in bulk',
+            'Transport': 'Use public transport or carpool',
+            'Eating Out': 'Limit restaurant visits to weekends',
+            'Entertainment': 'Look for free local events',
+            'Utilities': 'Turn off appliances when not in use',
+            'Healthcare': 'Use generic medicines when possible',
+            'Education': 'Explore online learning platforms',
+            'Miscellaneous': 'Review monthly for unnecessary expenses'
+        };
+        return tips[categoryName] || 'Look for ways to reduce this expense';
+    }
+    
+    function showError(message) {
+        const resultsDiv = document.getElementById('resultsContent');
+        resultsDiv.innerHTML = `
+            <div class="alert alert-danger">
+                <h5><i class="bi bi-exclamation-triangle-fill me-2"></i>Error</h5>
+                <p class="mb-0">${message}</p>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Try Again
+                </button>
+            </div>
+        `;
+    }
+
+    async function askFinanceChat() {
+        const input = document.getElementById('financeChatInput');
+        const status = document.getElementById('financeChatStatus');
+        const result = document.getElementById('financeChatResult');
+        const button = document.getElementById('financeChatBtn');
+        const message = input.value.trim();
+
+        if (!message) {
+            status.innerHTML = '<div class="alert alert-warning mb-0">Please enter a question first.</div>';
+            return;
+        }
+
+        button.disabled = true;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Thinking...';
+        status.innerHTML = '';
+        result.innerHTML = `
+            <div class="alert alert-secondary mb-0">
+                <i class="bi bi-hourglass-split me-2"></i>Your Finance AI is preparing a response...
+            </div>
+        `;
+
+        try {
+            const response = await fetch('/finance-chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                const cleanReply = formatFinanceReply(data.reply || '');
+                result.innerHTML = `
+                    <div class="alert alert-success">
+                        <h6 class="mb-2"><i class="bi bi-stars me-2"></i>Finance AI Reply</h6>
+                        <p class="mb-0" style="white-space: pre-wrap;">${cleanReply}</p>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="alert alert-danger mb-0">
+                        <strong>Error:</strong> ${data.error || 'Chat request failed'}
+                    </div>
+                `;
+            }
+        } catch (error) {
+            result.innerHTML = `
+                <div class="alert alert-danger mb-0">
+                    <strong>Network error:</strong> ${error.message}
+                </div>
+            `;
+        } finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="bi bi-send-fill me-2"></i>Ask your Finance AI';
+        }
+    }
+
+    function formatFinanceReply(text) {
+        return String(text)
+            .replace(/\*\*(.*?)\*\*/g, '$1')
+            .replace(/\*(.*?)\*/g, '$1')
+            .replace(/^\s*[-*]\s+/gm, '• ')
+            .replace(/^\s*(\d+)\.\s+/gm, '$1. ');
+    }
+    
+    async function checkHealth() {
+        try {
+            const healthDiv = document.getElementById('healthStatus');
+            healthDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border spinner-border-sm text-info" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span class="ms-2">Checking system health...</span>
+                </div>
+            `;
+            
+            const response = await fetch('/health');
+            const status = await response.json();
+            
+            if (status.status === 'healthy') {
+                healthDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <h6><i class="bi bi-check-circle-fill me-2"></i>System Status: Healthy</h6>
+                        <p class="mb-0">All prediction models are loaded and ready.</p>
+                    </div>
+                `;
+            } else {
+                healthDiv.innerHTML = `
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle-fill me-2"></i>System Status: Partial</h6>
+                        <p class="mb-0">Some models are not loaded properly.</p>
+                    </div>
+                `;
+            }
+            
+            // Add model details
+            const details = document.createElement('div');
+            details.className = 'mt-2';
+            details.innerHTML = '<pre class="bg-light p-3 rounded small">' + JSON.stringify(status.models, null, 2) + '</pre>';
+            healthDiv.appendChild(details);
+            
+        } catch (error) {
+            document.getElementById('healthStatus').innerHTML = 
+                '<div class="alert alert-danger">Health check failed: ' + error.message + '</div>';
+        }
+    }
+    
+    function printResults() {
+        window.print();
+    }
+    
+    function shareResults() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'My Savings Analysis',
+                text: 'Check out my personalized savings recommendations!',
+                url: window.location.href
+            });
+        } else {
+            alert('Share feature not supported in this browser. Copy the URL to share.');
+        }
+    }
+    
+    // Add real-time expense calculation
+    document.querySelectorAll('input[type="number"]').forEach(input => {
+        input.addEventListener('input', calculateTotal);
+    });
+    
+    // Initialize total calculation
+    document.addEventListener('DOMContentLoaded', calculateTotal);
+</script>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+{% endblock %}

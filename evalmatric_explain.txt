@@ -1,0 +1,38 @@
+🧩 What Each Metric Means
+🔹 MAE (Mean Absolute Error) = 1.36
+
+On average, your model’s predictions for Desired_Savings_Percentage are off by ~1.36 percentage points.
+
+Example:
+If a person actually saves 20% of income, the model predicts somewhere between 18.6% and 21.4% on average.
+
+That’s a small deviation — very good for regression tasks.
+
+🔹 RMSE (Root Mean Square Error) = 1.65
+
+RMSE penalizes larger errors more heavily.
+
+It means that, on average, the “typical” prediction error (in % points) is around 1.65.
+
+The closer RMSE is to MAE, the fewer large outliers your model is making (and here they’re close — so that’s great ✅).
+
+🔹 R² (Coefficient of Determination) = 0.8182
+
+R² = 0.82 means your model explains ~82% of the variance in the target (Desired_Savings_Percentage).
+
+In plain English:
+
+“Your model captures 82% of all the patterns that determine how much people save.”
+
+That’s considered strong performance for behavioral or financial data, which usually has lots of natural variation.
+
+🔹 MAPE (Mean Absolute Percentage Error) = 15.48%
+
+This measures relative error — the average percentage difference between predicted and actual savings%.
+
+15.48% means that your model’s predictions are, on average, within 15% of the actual savings percentage.
+
+👉 Example:
+If the actual savings percentage is 20%, your model is usually within
+±(15% of 20%) = ±3% → prediction around 17–23%.
+That’s very accurate for real-world finance data.

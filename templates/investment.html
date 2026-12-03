@@ -1,0 +1,512 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Recommendations - Financial Savings Predictor{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Welcome Banner -->
+    <div class="alert alert-info d-flex align-items-center" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-graph-up-arrow me-3" viewBox="0 0 16 16">
+            <path d="M0 0h1v15h15v1H0V0Zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5Z"/>
+        </svg>
+        <div>
+            Welcome to <strong>Investment Recommendations</strong>! Get personalized investment suggestions based on your financial profile.
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">Smart Investment Advisor</h1>
+        <p class="lead text-muted">AI-powered investment recommendations tailored to your financial goals and risk profile</p>
+    </div>
+
+    <!-- Input Form Card -->
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-header bg-gradient-primary text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-badge me-2"></i>Your Financial Profile
+                </h5>
+                <span class="badge bg-light text-primary">Step 1 of 2</span>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <form id="investmentForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 text-primary">
+                                    <i class="bi bi-person-circle me-2"></i>Personal Information
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Age <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" name="age" id="age" min="18" max="100" required placeholder="e.g., 25">
+                                    <small class="form-text text-muted">Your age determines your risk tolerance</small>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Number of Dependents <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" name="dependents" id="dependents" min="0" max="10" required placeholder="e.g., 2">
+                                    <small class="form-text text-muted">People financially dependent on you</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 text-success">
+                                    <i class="bi bi-cash-stack me-2"></i>Financial Information
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Monthly Income (₹) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" class="form-control" name="income" id="income" min="0" step="1000" required placeholder="e.g., 70000">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Total Savings (₹) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" class="form-control" name="savings" id="savings" min="0" step="1000" required placeholder="e.g., 500000">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Monthly Investment Amount (₹) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" class="form-control" name="monthly_invest_amount" id="monthly_invest_amount" min="0" step="1000" required placeholder="e.g., 10000">
+                                    </div>
+                                    <small class="form-text text-muted">Amount you can invest monthly</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5 py-3" id="submitBtn">
+                        <i class="bi bi-lightning-charge-fill me-2"></i>Get Investment Recommendations
+                    </button>
+                    <p class="text-muted mt-2">
+                        <small>Our AI model will analyze your profile and provide personalized investment strategies</small>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card shadow-lg border-0 mb-4" id="resultCard" style="display: none;">
+        <div class="card-header bg-gradient-success text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-trophy-fill me-2"></i>Investment Recommendations
+                </h5>
+                <span class="badge bg-light text-success">Step 2 of 2</span>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" style="display: none;">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Analyzing your investment profile...</p>
+                </div>
+            </div>
+
+            <!-- Results Content -->
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <!-- Investment Types Info -->
+    <div class="card shadow border-0 mt-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="bi bi-info-circle me-2"></i>Understanding Investment Types
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-warning">
+                        <div class="card-body">
+                            <h6 class="text-warning">
+                                <i class="bi bi-graph-up me-2"></i>Stocks
+                            </h6>
+                            <p class="small text-muted">Equity investments with high growth potential but higher risk. Best for long-term growth.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-info">
+                        <div class="card-body">
+                            <h6 class="text-info">
+                                <i class="bi bi-calendar-week me-2"></i>SIP
+                            </h6>
+                            <p class="small text-muted">Systematic Investment Plan in mutual funds for disciplined investing with rupee cost averaging.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-secondary">
+                        <div class="card-body">
+                            <h6 class="text-secondary">
+                                <i class="bi bi-gem me-2"></i>Gold
+                            </h6>
+                            <p class="small text-muted">Safe haven asset that provides stability and acts as a hedge against inflation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-success">
+                        <div class="card-body">
+                            <h6 class="text-success">
+                                <i class="bi bi-safe me-2"></i>Fixed Deposit (FD)
+                            </h6>
+                            <p class="small text-muted">Low-risk investment with guaranteed returns and capital protection.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body">
+                            <h6 class="text-primary">
+                                <i class="bi bi-calendar-check me-2"></i>Recurring Deposit (RD)
+                            </h6>
+                            <p class="small text-muted">Regular savings plan with fixed interest rates and low risk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .investment-card {
+        border-left: 4px solid;
+        transition: transform 0.3s ease;
+    }
+    
+    .investment-card:hover {
+        transform: translateY(-3px);
+    }
+    
+    .allocation-bar {
+        height: 20px;
+        border-radius: 10px;
+        background: #e9ecef;
+        margin: 10px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .allocation-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.5s ease;
+    }
+    
+    .risk-badge {
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    
+    .risk-high { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; }
+    .risk-medium { background: linear-gradient(135deg, #ffd93d 0%, #ff9a3d 100%); color: #333; }
+    .risk-low { background: linear-gradient(135deg, #6bcf7f 0%, #4daf7c 100%); color: white; }
+    .risk-very_low { background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%); color: white; }
+</style>
+
+<script>
+    // Store form data globally to use in displayResults
+    let formDataGlobal = {};
+
+    // Handle form submission
+    document.getElementById('investmentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnText = submitBtn.innerHTML;
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Analyzing...';
+        submitBtn.disabled = true;
+        
+        // Show loading indicator
+        document.getElementById('loadingIndicator').style.display = 'block';
+        document.getElementById('resultsContent').innerHTML = '';
+        document.getElementById('resultCard').style.display = 'block';
+        
+        const formData = new FormData(this);
+        formDataGlobal = Object.fromEntries(formData.entries());
+        
+        // Convert to numbers
+        Object.keys(formDataGlobal).forEach(key => {
+            formDataGlobal[key] = parseFloat(formDataGlobal[key]);
+        });
+        
+        try {
+            const response = await fetch('/predict-investment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formDataGlobal)
+            });
+            
+            const result = await response.json();
+            
+            // Hide loading indicator
+            document.getElementById('loadingIndicator').style.display = 'none';
+            
+            if (response.ok && result.success) {
+                displayResults(result);
+            } else {
+                showError(result.error || 'Investment prediction failed');
+            }
+        } catch (error) {
+            document.getElementById('loadingIndicator').style.display = 'none';
+            showError('Network error: ' + (error.message || 'Unknown error'));
+        } finally {
+            // Restore button state
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    function displayResults(result) {
+        const resultsDiv = document.getElementById('resultsContent');
+        
+        // Get risk badge class
+        const riskClass = `risk-${result.risk_level.replace(' ', '_')}`;
+        
+        let html = `
+            <div class="alert alert-info mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="mb-1">Your Investment Profile Analysis</h5>
+                        <p class="mb-0">Based on your age and financial situation</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="${riskClass} risk-badge">
+                            <i class="bi bi-shield-check me-1"></i>
+                            ${result.risk_level.charAt(0).toUpperCase() + result.risk_level.slice(1)} Risk Profile
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <h5 class="mb-3 text-primary">
+                <i class="bi bi-stars me-2"></i>Top 3 Investment Recommendations
+            </h5>
+            
+            <div class="row mb-4">
+        `;
+        
+        // Display each recommendation
+        result.recommendations.forEach((rec, index) => {
+            const percentage = result.allocation_percentage[index];
+            const amount = result.allocation_amount[index];
+            const reason = result.reasons[index];
+            const icon = getInvestmentIcon(rec);
+            const color = getInvestmentColor(rec);
+            
+            html += `
+                <div class="col-md-4 mb-3">
+                    <div class="card investment-card h-100 border-${color}" style="border-left-color: var(--${color});">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <span class="badge bg-${color} mb-2">#${index + 1} Recommendation</span>
+                                    <h5 class="text-${color}">
+                                        <i class="bi ${icon} me-2"></i>${rec}
+                                    </h5>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Allocation</span>
+                                    <span class="fw-bold">${percentage}%</span>
+                                </div>
+                                <div class="allocation-bar">
+                                    <div class="allocation-fill bg-${color}" style="width: ${percentage}%"></div>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <span class="fw-bold h5">₹${amount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                                    <p class="text-muted small mb-0">Monthly Investment</p>
+                                </div>
+                            </div>
+                            
+                            <p class="text-muted small mb-0">
+                                <i class="bi bi-lightbulb text-${color} me-1"></i>
+                                ${reason}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `
+            </div>
+            
+            <!-- Total Investment Summary -->
+            <div class="card border-primary mb-4">
+                <div class="card-body">
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-pie-chart-fill me-2"></i>Investment Allocation Summary
+                    </h5>
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="text-center">
+                                <div class="display-4 fw-bold text-primary">
+                                    ₹${formDataGlobal.monthly_invest_amount ? formDataGlobal.monthly_invest_amount.toLocaleString('en-IN') : '0'}
+                                </div>
+                                <p class="text-muted">Total Monthly Investment</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ps-4 border-start">
+                                <h6>Allocation Breakdown:</h6>
+                                <ul class="list-unstyled">
+        `;
+        
+        result.recommendations.forEach((rec, index) => {
+            html += `
+                <li class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <span>${rec}:</span>
+                        <span class="fw-bold">${result.allocation_percentage[index]}% (₹${result.allocation_amount[index].toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})})</span>
+                    </div>
+                </li>
+            `;
+        });
+        
+        html += `
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Investment Tips -->
+            <div class="alert alert-warning">
+                <h6><i class="bi bi-lightbulb-fill me-2"></i>Investment Tips:</h6>
+                <ul class="mb-0">
+                    <li>Start investing early to benefit from compounding</li>
+                    <li>Diversify your portfolio across different asset classes</li>
+                    <li>Review your investment strategy annually</li>
+                    <li>Consider consulting a financial advisor for personalized advice</li>
+                </ul>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-success me-2" onclick="printResults()">
+                    <i class="bi bi-printer me-1"></i> Print Report
+                </button>
+                <button class="btn btn-outline-primary" onclick="resetForm()">
+                    <i class="bi bi-arrow-repeat me-1"></i> New Analysis
+                </button>
+            </div>
+        `;
+        
+        resultsDiv.innerHTML = html;
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function getInvestmentIcon(investmentType) {
+        const icons = {
+            'Stocks': 'bi-graph-up',
+            'SIP': 'bi-calendar-week',
+            'Gold': 'bi-gem',
+            'FD': 'bi-safe',
+            'RD': 'bi-calendar-check'
+        };
+        return icons[investmentType] || 'bi-cash';
+    }
+    
+    function getInvestmentColor(investmentType) {
+        const colors = {
+            'Stocks': 'warning',
+            'SIP': 'info',
+            'Gold': 'secondary',
+            'FD': 'success',
+            'RD': 'primary'
+        };
+        return colors[investmentType] || 'secondary';
+    }
+    
+    function showError(message) {
+        const resultsDiv = document.getElementById('resultsContent');
+        resultsDiv.innerHTML = `
+            <div class="alert alert-danger">
+                <h5><i class="bi bi-exclamation-triangle-fill me-2"></i>Error</h5>
+                <p class="mb-0">${message}</p>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Try Again
+                </button>
+            </div>
+        `;
+    }
+    
+    function printResults() {
+        window.print();
+    }
+    
+    function resetForm() {
+        document.getElementById('investmentForm').reset();
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('resultsContent').innerHTML = '';
+        formDataGlobal = {};
+    }
+
+    // Add sample data button for testing
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add sample data button if not exists
+        if (!document.getElementById('sampleDataBtn')) {
+            const sampleBtn = document.createElement('button');
+            sampleBtn.id = 'sampleDataBtn';
+            sampleBtn.className = 'btn btn-outline-secondary btn-sm position-fixed';
+            sampleBtn.style.bottom = '20px';
+            sampleBtn.style.right = '20px';
+            sampleBtn.style.zIndex = '1000';
+            sampleBtn.innerHTML = '<i class="bi bi-magic me-1"></i> Fill Sample Data';
+            sampleBtn.onclick = fillSampleData;
+            document.body.appendChild(sampleBtn);
+        }
+    });
+
+    function fillSampleData() {
+        document.getElementById('age').value = 22;
+        document.getElementById('income').value = 70000;
+        document.getElementById('savings').value = 500000;
+        document.getElementById('dependents').value = 2;
+        document.getElementById('monthly_invest_amount').value = 10000;
+    }
+</script>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+{% endblock %}

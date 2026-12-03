@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Financial Savings Predictor{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto;">
+    <h2 style="margin-bottom: 20px; text-align: center;">Create Account</h2>
+    
+    <form method="POST" action="{{ url_for('register') }}" style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px;">Username:</label>
+            <input type="text" name="username" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px;">Email:</label>
+            <input type="email" name="email" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px;">Age:</label>
+            <input type="number" name="age" min="1" max="120" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 15px; background: #f9f9f9; padding: 15px; border-radius: 4px;">
+            <input type="checkbox" name="age_confirm" id="age_confirm" style="margin-right: 10px;">
+            <label for="age_confirm">I confirm that I am 18 years or older</label>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px;">Password:</label>
+            <input type="password" name="password" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Confirm Password:</label>
+            <input type="password" name="confirm_password" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%;">Register</button>
+        
+        <div style="margin-top: 20px; text-align: center;">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}
